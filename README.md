@@ -1,5 +1,21 @@
 # Ragnor
 
+> **Fork by [Haatim Ali](https://github.com/Haatim-Ali).** Original team repo: [saraxjain/ragnor](https://github.com/saraxjain/ragnor).
+> **1st Place, Best Startup Potential** at GDG UC Santa Cruz DevFest 2026 (team of 4).
+
+## My contributions
+
+I led the agentic AI engineering and the Next.js app:
+
+- **Agent workflow:** signal-quality, baseline and clinical-relevance agents that run in parallel, a skeptic agent that argues each finding is noise, and a lead agent that writes the pre-visit brief.
+- **Trust / context layer:** a trust score on every wearable reading (wear time, motion artifact, cross-device agreement, validation coverage); readings that fail are excluded before any model or rule sees them.
+- **Check-in agent on Google ADK:** Gemini picks between two tools, saving the check-in or asking one follow-up when sleep or practice is missing, and never sets the risk level (`lib/checkinAdk.ts`).
+- **Photo check-in:** Gemini vision returns structured output (body area, visible signs) that drives rule-based follow-up questions, which can only make a result more cautious (`lib/checkinPhoto.ts`, `lib/followups.ts`).
+- **Safety and reliability:** code-level guardrails, a versioned rules engine, a 30-scenario check-in eval harness, FHIR R4 export, and Gemini retry/backoff with offline fallbacks.
+- **App:** coach view, season report, and the "Behind the scenes" live pipeline page, with unit tests.
+
+---
+
 **The clinical intelligence layer for consumer wearables.**
 
 97% of physicians say they would review wearable data, but no more than 6% have it in their workflow (AMA, 2026). The blockers are trust (is this reading real, and has it been validated for someone like this patient?), noise (too many alerts) and the EHR. Ragnor sits between the watch and the clinician:
